@@ -1,3 +1,7 @@
+# 1.14.3 - 2026-12-07
+## Fixed
+- Typo from my dogshit keyboard preventing damage hooks from working from other mods
+
 # 1.14.2 - 2026-12-07 - Sisters Novitiates
 ## Fixed
 - New damage types

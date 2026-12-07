@@ -1583,7 +1583,7 @@ function mod.on_all_mods_loaded()
 			end
 		]]
 		end
-		return func(self, damage_profile, attacked_unist, attacking_unit, attack_direction, hit_world_position, hit_weakspot, damage, attack_result, attack_type, damage_efficiency, is_critical_strike, ...)
+		return func(self, damage_profile, attacked_unit, attacking_unit, attack_direction, hit_world_position, hit_weakspot, damage, attack_result, attack_type, damage_efficiency, is_critical_strike, ...)
 	end)
 end
 
