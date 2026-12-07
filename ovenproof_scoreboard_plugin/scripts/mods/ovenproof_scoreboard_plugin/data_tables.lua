@@ -13,6 +13,7 @@ mod.melee_lessers = {
     ["chaos_lesser_mutated_poxwalker"] = true,
     ["cultist_vanguard"] = true,
     ["renegade_vanguard"] = true,
+    ["chaos_poxwalker_spewer"] = true,
 }
 mod.ranged_lessers = {
     ["cultist_assault"] = true,
@@ -86,6 +87,8 @@ mod.melee_damage_profiles = {
     ["powermaul_shield_block_special"] = true,
     ["powermaul_p3_arc_chain_lightning_link_damage"] = true, -- Skitarii arc maul jumps
     ["chain_lightning_killing_blow"] = true,
+    ["dauntless_whip_electrocution"] = true, -- Sister Novitiate whip shock
+    ["dauntless_holy_damage"] = true,
 }
 mod.ranged_attack_types = {
     ["ranged"] = true,
@@ -208,6 +211,7 @@ mod.electrocution_damage_profiles = {
     ["force_field_chain_jump_damage"] = true, -- Skitarii Integrated Refraction Emitter with Voltaic Resistance
     ["cryptic_arc_shock_damage"] = true, -- Skitarii force field arc and discharge arc
     ["cryptic_arc_grenade_shock_damage"] = true, -- Skitarii Arc grenade direct damage?
+    ["dauntless_whip_electrocution"] = true, -- Sister Novitiate whip shock
 }
 mod.toxin_damage_profiles = {
     ["toxin_variant_1"] = true,	
@@ -227,6 +231,7 @@ mod.environmental_damage_profiles = {
     ["poxwalker_explosion"] = true,
     ["poxwalker_explosion_close"] = true,
     ["poxwalker_bomber_instakill"] = true,
+    ["nurgle_head_parasite"] = true, -- Hitting a spewer enemy that explodes
 }
 
 -- ==============================================================

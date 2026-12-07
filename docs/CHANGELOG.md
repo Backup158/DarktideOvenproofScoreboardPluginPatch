@@ -1,3 +1,12 @@
+# 1.14.2 - 2026-12-07 - Sisters Novitiates
+## Fixed
+- New damage types
+    - dauntless_holy_damage: Probably just Sanctification, but just putting in melee for now. Will see later.
+    - dauntless_whip_electrocution
+    - nurgle_head_parasite
+- New enemy
+    - chaos_poxwalker_spewer
+
 # 1.14.1 - 2026-09-30
 ## Fixed
 - Missed `flamer_assault` from Unkillable
