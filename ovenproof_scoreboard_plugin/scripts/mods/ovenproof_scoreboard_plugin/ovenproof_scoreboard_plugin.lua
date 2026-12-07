@@ -7,6 +7,7 @@ local PlayerUnitStatus = mod:original_require("scripts/utilities/attack/player_u
 local InteractionSettings = mod:original_require("scripts/settings/interaction/interaction_settings")
 local interaction_results = InteractionSettings.results
 local TextUtilities = mod:original_require("scripts/utilities/ui/text")
+local Breed = require("scripts/utilities/breed")
 --local SmallClipPickup = require("scripts/settings/pickup/pickups/consumable/small_clip_pickup")
 --local LargeClipPickup = require("scripts/settings/pickup/pickups/consumable/large_clip_pickup")
 
@@ -1550,8 +1551,39 @@ function mod.on_all_mods_loaded()
 					scoreboard:update_stat("friendly_shots_blocked", target_account_id, 1)
 				end
 			end
+		--[[
+		else
+			if damage > 0 then
+				local unit_data_extension = ScriptUnit.has_extension(attacked_unit, "unit_data_system")
+				local breed_or_nil = unit_data_extension and unit_data_extension:breed()
+				local target_is_minion = breed_or_nil and Breed.is_minion(breed_or_nil)
+
+				-- Updates stats depending on what the target type
+				-- 	Minion is effectively enemies, since friendly minions can't get damaged by you
+				--  Player is player
+				if target_is_minion then
+					mod:echo("Attack is not from player. Damage_profile: "..tostring(damage_profile))
+					if type(damage_profile) == "table" then table.dump(damage_profile, ">>>> damge_profile", 5) end
+					if type(attacking_unit) == "table" then
+						table.dump(attacking_unit, ">>>> Attacking unit: ", 5)
+					else 
+						mod:echo("Attacking Unit type: "..type(attacking_unit).."; Value: "..tostring(attacking_unit))
+					end
+					if type(attack_type) == "table" then
+						table.dump(attack_type, ">>>> attack_type: ", 5)
+					else 
+						mod:echo("attack_type type: "..type(attack_type).."; Value: "..tostring(attack_type))
+					end
+					if type(attack_type) == "table" then
+						table.dump(attack_type, ">>>> attack_type: ", 5)
+					else 
+						mod:echo("attack_type type: "..type(attack_type).."; Value: "..tostring(attack_type))
+					end
+				end
+			end
+		]]
 		end
-		return func(self, damage_profile, attacked_unit, attacking_unit, attack_direction, hit_world_position, hit_weakspot, damage, attack_result, attack_type, damage_efficiency, is_critical_strike, ...)
+		return func(self, damage_profile, attacked_unist, attacking_unit, attack_direction, hit_world_position, hit_weakspot, damage, attack_result, attack_type, damage_efficiency, is_critical_strike, ...)
 	end)
 end
 
