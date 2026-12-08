@@ -1,3 +1,7 @@
+# 1.14.4 - 2026-12-08
+## Fixed
+- Vestigial debug message hiding the Combat Feed and toughness broken
+
 # 1.14.3 - 2026-12-07
 ## Fixed
 - Typo from my dogshit keyboard preventing damage hooks from working from other mods
