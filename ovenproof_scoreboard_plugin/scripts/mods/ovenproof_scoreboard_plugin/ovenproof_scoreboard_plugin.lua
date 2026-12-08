@@ -7,7 +7,7 @@ local PlayerUnitStatus = mod:original_require("scripts/utilities/attack/player_u
 local InteractionSettings = mod:original_require("scripts/settings/interaction/interaction_settings")
 local interaction_results = InteractionSettings.results
 local TextUtilities = mod:original_require("scripts/utilities/ui/text")
-local Breed = require("scripts/utilities/breed")
+--local Breed = require("scripts/utilities/breed")
 --local SmallClipPickup = require("scripts/settings/pickup/pickups/consumable/small_clip_pickup")
 --local LargeClipPickup = require("scripts/settings/pickup/pickups/consumable/large_clip_pickup")
 
