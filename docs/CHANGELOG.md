@@ -1,3 +1,9 @@
+# 1.15.1 - 2026-12-10
+## Added
+- `zh-cn` localization. Thanks DingXiang233!
+## Fixed
+- Mod became load order dependent due to where I put the scoreboard utility
+
 # 1.15.0 - 2026-12-09
 ## Added
 - New rows for `offense_tier_1`
