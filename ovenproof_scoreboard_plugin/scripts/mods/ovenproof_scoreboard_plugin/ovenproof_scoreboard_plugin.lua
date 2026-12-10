@@ -50,6 +50,14 @@ local grenade_messages
 local ammo_messages
 local expeditions_currency_pickups
 local expeditions_loot_pickups
+-- Show DOT. Pasting like this since putting in a table negates the point of this performance optimization
+local show_dot_row_bleeding
+local show_dot_row_burning
+local show_dot_row_electrocution
+local show_dot_row_warpfire
+local show_dot_row_toxin
+local show_dot_row_holy
+local show_dot_row_dot_consolidate_disabled
 --[[
 local categorizable_damage_types = { 
 	--melee = mod:get("categorize_total_melee"), 
@@ -468,6 +476,45 @@ local function update_all_scoreboard_row_visibilities()
 	--replace_registered_scoreboard_value("total_melee_kills", "setting", replace_row_with_value, "offense_tier_3")
 
 	-- ------------
+	-- Modular DOT
+	-- ------------
+	if show_dot_row_bleeding then
+		change_scoreboard_row_visibility("total_bleeding", true)
+	else
+		change_scoreboard_row_visibility("total_bleeding", false)
+	end
+	if show_dot_row_burning then
+		change_scoreboard_row_visibility("total_burning", true)
+	else
+		change_scoreboard_row_visibility("total_burning", false)
+	end
+	if show_dot_row_electrocution then
+		change_scoreboard_row_visibility("total_electrocution", true)
+	else
+		change_scoreboard_row_visibility("total_electrocution", false)
+	end
+	if show_dot_row_warpfire then
+		change_scoreboard_row_visibility("total_warpfire", true)
+	else
+		change_scoreboard_row_visibility("total_warpfire", false)
+	end
+	if show_dot_row_toxin then
+		change_scoreboard_row_visibility("total_toxin", true)
+	else
+		change_scoreboard_row_visibility("total_toxin", false)
+	end
+	if show_dot_row_holy then
+		change_scoreboard_row_visibility("total_holy", true)
+	else
+		change_scoreboard_row_visibility("total_holy", false)
+	end
+	if show_dot_row_dot_consolidate_disabled then
+		change_scoreboard_row_visibility("total_dot_consolidated_disabled", true)
+	else
+		change_scoreboard_row_visibility("total_dot_consolidated_disabled", false)
+	end
+
+	-- ------------
 	-- Defense
 	-- ------------
 	-- Hiding friendly fire damage
@@ -529,6 +576,14 @@ local function set_locals_for_settings()
 	ammo_messages = mod:get("ammo_messages")
 	expeditions_currency_pickups = mod:get("exploration_track_currency")
 	expeditions_loot_pickups = mod:get("exploration_track_loot")
+
+	show_dot_row_bleeding = mod:get("show_dot_row_bleeding")
+	show_dot_row_burning = mod:get("show_dot_row_burning")
+	show_dot_row_electrocution = mod:get("show_dot_row_electrocution")
+	show_dot_row_warpfire = mod:get("show_dot_row_warpfire")
+	show_dot_row_toxin = mod:get("show_dot_row_toxin")
+	show_dot_row_holy = mod:get("show_dot_row_holy")
+	show_dot_row_dot_consolidate_disabled = mod:get("show_dot_row_dot_consolidate_disabled")
 
 	-- Error check for companion damage row
 	if mod:get("enable_companion_blitz_warning")
@@ -1246,6 +1301,7 @@ function mod.on_all_mods_loaded()
 					-- ------------------------
 					-- Splitting damage into subtypes (melee, ranged, etc.)
 					-- ------------------------
+					-- @Backup158: There is so much copy pasted code here lmao. But I think just leaving it as-is is better for performance and clarity, so refactoring would be a bit of waste of time.
 					-- ------------
 					--	Melee
 					-- ------------
@@ -1367,6 +1423,11 @@ function mod.on_all_mods_loaded()
 					-- ------------
 					-- Damage Over Time
 					-- ------------
+					-- @Backup158: Given how many the game is dumping onto us, I've made it more modular. Each DOT can be added to its own row, or counted as a single Total DOT row.
+					-- Users select which ones they want through the mod options
+					-- The idea is, if they want to see this row, track it in its specific row.
+					-- 		If not but they want generic, put it there. This also doesn't track rates
+					-- 		If they have neither selected, no need to do work
 					-- ------
 					--	Bleed
 					-- ------
@@ -1377,17 +1438,24 @@ function mod.on_all_mods_loaded()
 						self._bleeding_rate[account_id].hits = self._bleeding_rate[account_id].hits + 1
 						self._bleeding_rate[account_id].crits = self._bleeding_rate[account_id].crits or 0
 						
-						scoreboard:update_stat("total_bleeding_damage", account_id, actual_damage)
 						--if is_critical_strike then
 						--	self._bleeding_rate[account_id].crits = self._bleeding_rate[account_id].crits + 1
 						--end
-						if attack_result == "died" then
-							scoreboard:update_stat("total_bleeding_kills", account_id, 1)
-						end
 						
 						--self._bleeding_rate[account_id].cr = self._bleeding_rate[account_id].crits / self._bleeding_rate[account_id].hits * 100
-						
 						--mod:replace_key_to_edit("bleeding_cr", account_id, self._bleeding_rate[account_id].cr)
+
+						if show_dot_row_bleeding then
+							scoreboard:update_stat("total_bleeding_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_bleeding_kills", account_id, 1)
+							end
+						elseif show_dot_row_dot_consolidate_disabled then
+							scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
+							end
+						end
 					-- ------
 					--	Burning
 					-- ------
@@ -1397,17 +1465,25 @@ function mod.on_all_mods_loaded()
 						self._burning_rate[account_id].hits = (self._burning_rate[account_id].hits or 0) + 1
 						self._burning_rate[account_id].crits = (self._burning_rate[account_id].crits or 0)
 						
-						scoreboard:update_stat("total_burning_damage", account_id, actual_damage)
 						--if is_critical_strike then
 						--	self._burning_rate[account_id].crits = self._burning_rate[account_id].crits + 1
 						--end
-						if attack_result == "died" then
-							scoreboard:update_stat("total_burning_kills", account_id, 1)
-						end
 						
 						--self._burning_rate[account_id].cr = self._burning_rate[account_id].crits / self._burning_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("burning_cr", account_id, self._burning_rate[account_id].cr)
+						
+						if show_dot_row_burning then
+							scoreboard:update_stat("total_burning_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_burning_kills", account_id, 1)
+							end
+						elseif show_dot_row_dot_consolidate_disabled then
+							scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
+							end
+						end
 					-- ------
 					--	Electrocution
 					-- ------
@@ -1417,17 +1493,25 @@ function mod.on_all_mods_loaded()
 						self._electrocution_rate[account_id].hits = (self._electrocution_rate[account_id].hits or 0) + 1
 						self._electrocution_rate[account_id].crits = (self._electrocution_rate[account_id].crits or 0)
 						
-						scoreboard:update_stat("total_electrocution_damage", account_id, actual_damage)
 						--if is_critical_strike then
 						--	self._electrocution_rate[account_id].crits = self._electrocution_rate[account_id].crits + 1
 						--end
-						if attack_result == "died" then
-							scoreboard:update_stat("total_electrocution_kills", account_id, 1)
-						end
 						
 						--self._electrocution_rate[account_id].cr = self._electrocution_rate[account_id].crits / self._electrocution_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("electrocution_cr", account_id, self._electrocution_rate[account_id].cr)
+
+						if show_dot_row_electrocution then
+							scoreboard:update_stat("total_electrocution_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_electrocution_kills", account_id, 1)
+							end
+						elseif show_dot_row_dot_consolidate_disabled then
+							scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
+							end
+						end
 					-- ------
 					--	Warp
 					-- ------
@@ -1437,17 +1521,25 @@ function mod.on_all_mods_loaded()
 						self._warpfire_rate[account_id].hits = (self._warpfire_rate[account_id].hits or 0) + 1
 						self._warpfire_rate[account_id].crits = (self._warpfire_rate[account_id].crits or 0)
 						
-						scoreboard:update_stat("total_warpfire_damage", account_id, actual_damage)
 						--if is_critical_strike then
 						--	self._warpfire_rate[account_id].crits = self._warpfire_rate[account_id].crits + 1
 						--end
-						if attack_result == "died" then
-							scoreboard:update_stat("total_warpfire_kills", account_id, 1)
-						end
 						
 						--self._warpfire_rate[account_id].cr = self._warpfire_rate[account_id].crits / self._warpfire_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("warpfire_cr", account_id, self._warpfire_rate[account_id].cr)
+						
+						if show_dot_row_warpfire then
+							scoreboard:update_stat("total_warpfire_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_warpfire_kills", account_id, 1)
+							end
+						elseif show_dot_row_dot_consolidate_disabled then
+							scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
+							end
+						end
 					-- ------
 					--	Toxin
 					-- ------
@@ -1458,38 +1550,54 @@ function mod.on_all_mods_loaded()
 						self._toxin_rate[account_id].hits = self._toxin_rate[account_id].hits + 1
 						self._toxin_rate[account_id].crits = self._toxin_rate[account_id].crits or 0
 						
-						scoreboard:update_stat("total_toxin_damage", account_id, actual_damage)
 						--if is_critical_strike then
 						--	self._toxin_rate[account_id].crits = self._toxin_rate[account_id].crits + 1
 						--end
-						if attack_result == "died" then
-							scoreboard:update_stat("total_toxin_kills", account_id, 1)
-						end
 						
 						--self._toxin_rate[account_id].cr = self._toxin_rate[account_id].crits / self._toxin_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("toxin_cr", account_id, self._toxin_rate[account_id].cr)
+						
+						if show_dot_row_toxin then
+							scoreboard:update_stat("total_toxin_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_toxin_kills", account_id, 1)
+							end
+						elseif show_dot_row_dot_consolidate_disabled then
+							scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
+							end
+						end
 					-- ------
 					--	Holy/Sanctification
 					-- ------
 					elseif mod_holy_damage_profiles[damage_profile.name] then
-						self._holy_rate = self._holy_rate or {}
-						self._holy_rate[account_id] = self._holy_rate[account_id] or {}
-						self._holy_rate[account_id].hits = self._holy_rate[account_id].hits or 0
-						self._holy_rate[account_id].hits = self._holy_rate[account_id].hits + 1
-						self._holy_rate[account_id].crits = self._holy_rate[account_id].crits or 0
+						--self._holy_rate = self._holy_rate or {}
+						--self._holy_rate[account_id] = self._holy_rate[account_id] or {}
+						--self._holy_rate[account_id].hits = self._holy_rate[account_id].hits or 0
+						--self._holy_rate[account_id].hits = self._holy_rate[account_id].hits + 1
+						--self._holy_rate[account_id].crits = self._holy_rate[account_id].crits or 0
 						
-						scoreboard:update_stat("total_holy_damage", account_id, actual_damage)
 						--if is_critical_strike then
 						--	self._holy_rate[account_id].crits = self._holy_rate[account_id].crits + 1
 						--end
-						if attack_result == "died" then
-							scoreboard:update_stat("total_holy_kills", account_id, 1)
-						end
 						
 						--self._holy_rate[account_id].cr = self._holy_rate[account_id].crits / self._holy_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("holy_cr", account_id, self._holy_rate[account_id].cr)
+						
+						if show_dot_row_holy then
+							scoreboard:update_stat("total_holy_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_holy_kills", account_id, 1)
+							end
+						elseif show_dot_row_dot_consolidate_disabled then
+							scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
+							if attack_result == "died" then
+								scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
+							end
+						end
 					-- ------------
 					-- 	Environmental
 					-- ------------

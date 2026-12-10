@@ -1,4 +1,12 @@
 # 1.15.0 - 2026-12-09
+## Added
+- New rows for `offense_tier_1`
+    - Electrocution
+    - Sanctification
+    - DOT (Other)
+- Damage Over Time Row Consolidation and Modularization
+    - Due to the amount of rows, I'm adding the option to choose which rows you want displayed, rather than making you see them all
+    - There's an optional new row, DOT (Other), that contains the damage from the ones you've disabled. This is hidden by default.
 
 # 1.14.4 - 2026-12-08
 ## Fixed
