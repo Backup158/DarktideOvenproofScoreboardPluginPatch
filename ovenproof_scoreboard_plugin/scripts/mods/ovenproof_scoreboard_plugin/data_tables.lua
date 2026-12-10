@@ -239,15 +239,6 @@ mod.environmental_damage_profiles = {
     ["poxwalker_bomber_instakill"] = true,
     ["nurgle_head_parasite"] = true, -- Hitting a spewer enemy that explodes
 }
-mod.all_damage_over_time_profiles = {
-    "bleeding_damage_profiles",
-    "burning_damage_profiles",
-    "warpfire_damage_profiles",
-    "electrocution_damage_profiles",
-    "toxin_damage_profiles",
-    "holy_damage_profiles",
-    "environmental_damage_profiles",
-}
 
 -- ==============================================================
 -- Other Stats
