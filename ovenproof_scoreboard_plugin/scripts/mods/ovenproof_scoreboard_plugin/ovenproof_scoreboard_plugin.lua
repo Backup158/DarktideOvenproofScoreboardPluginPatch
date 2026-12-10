@@ -3,7 +3,7 @@ local mod = get_mod("ovenproof_scoreboard_plugin")
 -- ########################
 -- REQUIRES
 -- ########################
-local PlayerUnitStatus = mod:original_require("scripts/utilities/attack/player_unit_status")
+--local PlayerUnitStatus = mod:original_require("scripts/utilities/attack/player_unit_status")
 local InteractionSettings = mod:original_require("scripts/settings/interaction/interaction_settings")
 local interaction_results = InteractionSettings.results
 local TextUtilities = mod:original_require("scripts/utilities/ui/text")
@@ -15,7 +15,7 @@ local TextUtilities = mod:original_require("scripts/utilities/ui/text")
 -- Optimizations for globals
 -- #######
 local pairs = pairs
-local type = type
+--local type = type
 
 local math = math
 local math_max = math.max
