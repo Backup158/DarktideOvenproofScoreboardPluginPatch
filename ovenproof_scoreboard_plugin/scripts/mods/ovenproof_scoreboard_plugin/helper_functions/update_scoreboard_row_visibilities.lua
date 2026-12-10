@@ -230,38 +230,66 @@ function mod.update_all_scoreboard_row_visibilities()
 	-- ------------
 	if mod:get("show_dot_row_bleeding") then
 		change_scoreboard_row_visibility("total_bleeding", true)
+		change_scoreboard_row_visibility("total_bleeding_kills", true)
+		change_scoreboard_row_visibility("total_bleeding_damage", true)
 	else
 		change_scoreboard_row_visibility("total_bleeding", false)
+		change_scoreboard_row_visibility("total_bleeding_kills", false)
+		change_scoreboard_row_visibility("total_bleeding_damage", false)
 	end
 	if mod:get("show_dot_row_burning") then
 		change_scoreboard_row_visibility("total_burning", true)
+		change_scoreboard_row_visibility("total_burning_kills", true)
+		change_scoreboard_row_visibility("total_burning_damage", true)
 	else
 		change_scoreboard_row_visibility("total_burning", false)
+		change_scoreboard_row_visibility("total_burning_kills", false)
+		change_scoreboard_row_visibility("total_burning_damage", false)
 	end
 	if mod:get("show_dot_row_electrocution") then
 		change_scoreboard_row_visibility("total_electrocution", true)
+		change_scoreboard_row_visibility("total_electrocution_kills", true)
+		change_scoreboard_row_visibility("total_electrocution_damage", true)
 	else
 		change_scoreboard_row_visibility("total_electrocution", false)
+		change_scoreboard_row_visibility("total_electrocution_kills", false)
+		change_scoreboard_row_visibility("total_electrocution_damage", false)
 	end
 	if mod:get("show_dot_row_warpfire") then
 		change_scoreboard_row_visibility("total_warpfire", true)
+		change_scoreboard_row_visibility("total_warpfire_kills", true)
+		change_scoreboard_row_visibility("total_warpfire_damage", true)
 	else
 		change_scoreboard_row_visibility("total_warpfire", false)
+		change_scoreboard_row_visibility("total_warpfire_kills", false)
+		change_scoreboard_row_visibility("total_warpfire_damage", false)
 	end
 	if mod:get("show_dot_row_toxin") then
 		change_scoreboard_row_visibility("total_toxin", true)
+		change_scoreboard_row_visibility("total_toxin_kills", true)
+		change_scoreboard_row_visibility("total_toxin_damage", true)
 	else
 		change_scoreboard_row_visibility("total_toxin", false)
+		change_scoreboard_row_visibility("total_toxin_kills", false)
+		change_scoreboard_row_visibility("total_toxin_damage", false)
 	end
 	if mod:get("show_dot_row_holy") then
 		change_scoreboard_row_visibility("total_holy", true)
+		change_scoreboard_row_visibility("total_holy_kills", true)
+		change_scoreboard_row_visibility("total_holy_damage", true)
 	else
 		change_scoreboard_row_visibility("total_holy", false)
+		change_scoreboard_row_visibility("total_holy_kills", false)
+		change_scoreboard_row_visibility("total_holy_damage", false)
 	end
 	if mod:get("show_dot_row_dot_consolidate_disabled") then
 		change_scoreboard_row_visibility("total_dot_consolidated_disabled", true)
+		change_scoreboard_row_visibility("total_dot_consolidated_disabled_kills", true)
+		change_scoreboard_row_visibility("total_dot_consolidated_disabled_damage", true)
 	else
 		change_scoreboard_row_visibility("total_dot_consolidated_disabled", false)
+		change_scoreboard_row_visibility("total_dot_consolidated_disabled_kills", false)
+		change_scoreboard_row_visibility("total_dot_consolidated_disabled_damage", false)
 	end
 
 	-- ------------
