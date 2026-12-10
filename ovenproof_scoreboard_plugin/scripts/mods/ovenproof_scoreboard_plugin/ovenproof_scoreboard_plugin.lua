@@ -20,14 +20,9 @@ mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plu
 local pairs = pairs
 --local type = type
 
-local math = math
-local math_max = math.max
-local math_ceil = math.ceil
-local math_floor = math.floor
-local math_round = math.round
+local math_max, math_ceil, math_floor, math_round = math.max, math.ceil, math.floor, math.round
 
-local tonumber = tonumber
-local tostring = tostring
+local tonumber, tostring = tonumber, tostring
 
 local string = string
 local string_len = string.len
@@ -683,32 +678,7 @@ function mod.on_all_mods_loaded()
 		func(self, unit, dt, t, ...)
 	end)
 
-	-- ############
-	-- Defense: Helping Allies
-	-- 	Tracks allies undisabled/revived/rescued
-	--	Player Interactions
-	-- ############
-	mod:hook(CLASS.PlayerInteracteeExtension, "stopped", function(func, self, result, ...)
-		local type = self:interaction_type() or ""
-		if result == interaction_results.success then
-			local unit = self._interactor_unit
-			if unit then
-				local player = Managers.player:player_by_unit(unit)
-				if player then
-					local account_id = player:account_id() or player:name()
-					if type == "pull_up" or type == "remove_net" then
-						scoreboard:update_stat("total_operatives_helped", account_id, 1)
-					elseif type == "revive" then
-						-- mod:echo(">> reviver's account_id (from interaction): "..tostring(account_id))
-						scoreboard:update_stat("total_operatives_revived", account_id, 1)
-					elseif type == "rescue" then
-						scoreboard:update_stat("total_operatives_rescued", account_id, 1)
-					end
-				end
-			end
-		end
-		func(self, result, ...)
-	end)
+	mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/hooks/defense")
 
 	-- ######
 	-- Defense: Helping Allies
@@ -1400,8 +1370,7 @@ function mod.on_all_mods_loaded()
 					-- ------------
 					else
 						--Print damage profile and attack type of out of scope attacks
-						local error_string = "Player: "..player:name()..", Damage profile: " .. damage_profile.name .. ", attack type: " .. tostring(attack_type)..", damage: "..actual_damage
-						echo_or_info_message_based_on_debug(error_string)
+						echo_or_info_message_based_on_debug("Player: "..player:name()..", Damage profile: " .. damage_profile.name .. ", attack type: " .. tostring(attack_type)..", damage: "..actual_damage)
 					end	
 
 					-- ------------------------
@@ -1464,8 +1433,7 @@ function mod.on_all_mods_loaded()
 						-- this is so ugly but idc :D
 					else
 						-- Prints name of out of scope enemies
-						local error_string = "Breed: "..tostring(breed_or_nil.name)
-						echo_or_info_message_based_on_debug(error_string)
+						echo_or_info_message_based_on_debug("Breed: "..tostring(breed_or_nil.name))
 					end
 				elseif target_is_player then
 					scoreboard:update_stat("friendly_damage", account_id, damage)
