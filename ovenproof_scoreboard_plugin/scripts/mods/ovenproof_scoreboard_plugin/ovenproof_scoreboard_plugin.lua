@@ -343,7 +343,7 @@ function mod.on_all_mods_loaded()
 		local wieldable_component = unit_data_extension:read_component("slot_secondary")
 		tracked_current_ammo_for_players[interactor_unit] = wieldable_component.current_ammunition_reserve
 
-		func(self, interactor_unit, ...)
+		return func(self, interactor_unit, ...)
 	end)
 
 	-- ############
