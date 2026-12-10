@@ -47,6 +47,8 @@ local mod_environmental_damage_profiles = mod.environmental_damage_profiles
 local mod_states_disabled = mod.states_disabled
 local mod_optional_states_disabled = mod.optional_states_disabled
 
+--		to see who's disabled (and for when they get freed)
+--      Used for assists and saves when killing the Trapper and such
 local tracked_disabled_players_for_players = {}
 
 -- ############

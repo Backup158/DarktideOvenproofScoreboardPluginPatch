@@ -3,11 +3,9 @@ local mod = get_mod("ovenproof_scoreboard_plugin")
 -- ########################
 -- REQUIRES
 -- ########################
---local PlayerUnitStatus = mod:original_require("scripts/utilities/attack/player_unit_status")
 local InteractionSettings = mod:original_require("scripts/settings/interaction/interaction_settings")
 local interaction_results = InteractionSettings.results
 local TextUtilities = mod:original_require("scripts/utilities/ui/text")
---local Breed = require("scripts/utilities/breed")
 --local SmallClipPickup = require("scripts/settings/pickup/pickups/consumable/small_clip_pickup")
 --local LargeClipPickup = require("scripts/settings/pickup/pickups/consumable/large_clip_pickup")
 
@@ -18,19 +16,13 @@ mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plu
 -- Optimizations for globals
 -- #######
 local pairs = pairs
---local type = type
 
-local math_max, math_ceil, math_floor, math_round = math.max, math.ceil, math.floor, math.round
+local math_max, math_ceil, math_round = math.max, math.ceil, math.round
 
 local tonumber, tostring = tonumber, tostring
 
 local string = string
-local string_len = string.len
-local string_sub = string.sub
 local string_format = string.format
-
--- TODO what about color text?
--- local mod_localize = mod:localize() -- @Backup158: Yeah so this just crashes
 
 -- #######
 -- Mod Locals
@@ -76,7 +68,6 @@ local mod_expeditions_loot = mod.expeditions_loot
 local tracked_current_ammo_for_players = {}
 -- 		to see who's interacting
 -- local tracked_interaction_units_for_players = {}
---		to see who's disabled (and for when they get freed)
 
 -- ########################
 -- Helper Functions
@@ -162,6 +153,8 @@ end
 
 -- Manage blank rows on update
 --	@Backup158: WAIT WHAT THE FUCK THIS RUNS ON EVERY SINGLE GAME TICK???
+--  I've tried refactoring this so it only checks on start, before opening the scoreboard, and before the end, but I kept crashing.
+--  So this evilness stays (it's gated by an if statement, at least)
 function mod.update(main_dt)
 	mod:manage_blank_rows()
 end

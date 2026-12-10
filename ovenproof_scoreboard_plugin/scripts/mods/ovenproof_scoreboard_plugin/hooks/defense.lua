@@ -4,6 +4,8 @@ local scoreboard = get_mod("scoreboard")
 -- ########################
 -- REQUIRES
 -- ########################
+--local PlayerUnitStatus = mod:original_require("scripts/utilities/attack/player_unit_status")
+--local Breed = require("scripts/utilities/breed")
 local InteractionSettings = mod:original_require("scripts/settings/interaction/interaction_settings")
 local interaction_results = InteractionSettings.results
 
