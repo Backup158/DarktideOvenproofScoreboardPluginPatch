@@ -1209,11 +1209,11 @@ function mod.on_all_mods_loaded()
 					--	Bleed
 					-- ------
 					elseif mod_bleeding_damage_profiles[damage_profile.name] then
-						self._bleeding_rate = self._bleeding_rate or {}
-						self._bleeding_rate[account_id] = self._bleeding_rate[account_id] or {}
-						self._bleeding_rate[account_id].hits = self._bleeding_rate[account_id].hits or 0
-						self._bleeding_rate[account_id].hits = self._bleeding_rate[account_id].hits + 1
-						self._bleeding_rate[account_id].crits = self._bleeding_rate[account_id].crits or 0
+						-- self._bleeding_rate = self._bleeding_rate or {}
+						-- self._bleeding_rate[account_id] = self._bleeding_rate[account_id] or {}
+						-- self._bleeding_rate[account_id].hits = self._bleeding_rate[account_id].hits or 0
+						-- self._bleeding_rate[account_id].hits = self._bleeding_rate[account_id].hits + 1
+						-- self._bleeding_rate[account_id].crits = self._bleeding_rate[account_id].crits or 0
 						
 						--if is_critical_strike then
 						--	self._bleeding_rate[account_id].crits = self._bleeding_rate[account_id].crits + 1
@@ -1237,10 +1237,10 @@ function mod.on_all_mods_loaded()
 					--	Burning
 					-- ------
 					elseif mod_burning_damage_profiles[damage_profile.name] then
-						self._burning_rate = (self._burning_rate or {})
-						self._burning_rate[account_id] = (self._burning_rate[account_id] or {})
-						self._burning_rate[account_id].hits = (self._burning_rate[account_id].hits or 0) + 1
-						self._burning_rate[account_id].crits = (self._burning_rate[account_id].crits or 0)
+						-- self._burning_rate = (self._burning_rate or {})
+						-- self._burning_rate[account_id] = (self._burning_rate[account_id] or {})
+						-- self._burning_rate[account_id].hits = (self._burning_rate[account_id].hits or 0) + 1
+						-- self._burning_rate[account_id].crits = (self._burning_rate[account_id].crits or 0)
 						
 						--if is_critical_strike then
 						--	self._burning_rate[account_id].crits = self._burning_rate[account_id].crits + 1
@@ -1265,10 +1265,10 @@ function mod.on_all_mods_loaded()
 					--	Electrocution
 					-- ------
 					elseif mod_electrocution_damage_profiles[damage_profile.name] then
-						self._electrocution_rate = (self._electrocution_rate or {})
-						self._electrocution_rate[account_id] = (self._electrocution_rate[account_id] or {})
-						self._electrocution_rate[account_id].hits = (self._electrocution_rate[account_id].hits or 0) + 1
-						self._electrocution_rate[account_id].crits = (self._electrocution_rate[account_id].crits or 0)
+						-- self._electrocution_rate = (self._electrocution_rate or {})
+						-- self._electrocution_rate[account_id] = (self._electrocution_rate[account_id] or {})
+						-- self._electrocution_rate[account_id].hits = (self._electrocution_rate[account_id].hits or 0) + 1
+						-- self._electrocution_rate[account_id].crits = (self._electrocution_rate[account_id].crits or 0)
 						
 						--if is_critical_strike then
 						--	self._electrocution_rate[account_id].crits = self._electrocution_rate[account_id].crits + 1
@@ -1293,10 +1293,10 @@ function mod.on_all_mods_loaded()
 					--	Warp
 					-- ------
 					elseif mod_warpfire_damage_profiles[damage_profile.name] then
-						self._warpfire_rate = (self._warpfire_rate or {})
-						self._warpfire_rate[account_id] = (self._warpfire_rate[account_id] or {})
-						self._warpfire_rate[account_id].hits = (self._warpfire_rate[account_id].hits or 0) + 1
-						self._warpfire_rate[account_id].crits = (self._warpfire_rate[account_id].crits or 0)
+						-- self._warpfire_rate = (self._warpfire_rate or {})
+						-- self._warpfire_rate[account_id] = (self._warpfire_rate[account_id] or {})
+						-- self._warpfire_rate[account_id].hits = (self._warpfire_rate[account_id].hits or 0) + 1
+						-- self._warpfire_rate[account_id].crits = (self._warpfire_rate[account_id].crits or 0)
 						
 						--if is_critical_strike then
 						--	self._warpfire_rate[account_id].crits = self._warpfire_rate[account_id].crits + 1
@@ -1321,11 +1321,11 @@ function mod.on_all_mods_loaded()
 					--	Toxin
 					-- ------
 					elseif mod_toxin_damage_profiles[damage_profile.name] then
-						self._toxin_rate = self._toxin_rate or {}
-						self._toxin_rate[account_id] = self._toxin_rate[account_id] or {}
-						self._toxin_rate[account_id].hits = self._toxin_rate[account_id].hits or 0
-						self._toxin_rate[account_id].hits = self._toxin_rate[account_id].hits + 1
-						self._toxin_rate[account_id].crits = self._toxin_rate[account_id].crits or 0
+						-- self._toxin_rate = self._toxin_rate or {}
+						-- self._toxin_rate[account_id] = self._toxin_rate[account_id] or {}
+						-- self._toxin_rate[account_id].hits = self._toxin_rate[account_id].hits or 0
+						-- self._toxin_rate[account_id].hits = self._toxin_rate[account_id].hits + 1
+						-- self._toxin_rate[account_id].crits = self._toxin_rate[account_id].crits or 0
 						
 						--if is_critical_strike then
 						--	self._toxin_rate[account_id].crits = self._toxin_rate[account_id].crits + 1
