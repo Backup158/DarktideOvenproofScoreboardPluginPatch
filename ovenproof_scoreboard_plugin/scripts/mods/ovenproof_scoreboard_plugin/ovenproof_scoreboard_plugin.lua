@@ -11,6 +11,7 @@ local TextUtilities = mod:original_require("scripts/utilities/ui/text")
 
 -- Module to change visibilities of rows in scoreboard
 mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/helper_functions/update_scoreboard_row_visibilities")
+mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/helper_functions/helpers")
 
 -- #######
 -- Optimizations for globals
