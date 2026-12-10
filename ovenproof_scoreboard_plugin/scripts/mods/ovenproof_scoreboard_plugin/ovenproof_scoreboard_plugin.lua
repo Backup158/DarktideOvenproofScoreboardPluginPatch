@@ -35,25 +35,9 @@ local string_format = string.format
 -- #######
 -- Mod Locals
 -- #######
-local debug_messages_enabled
 mod.separate_companion_damage = {}
-local track_blitz_damage
-local track_blitz_wr
-local track_blitz_cr
-local explosions_affect_ranged_hitrate
-local explosions_affect_melee_hitrate
 local grenade_messages
 local ammo_messages
-local expeditions_currency_pickups
-local expeditions_loot_pickups
--- Show DOT. Pasting like this since putting in a table negates the point of this performance optimization
-local show_dot_row_bleeding
-local show_dot_row_burning
-local show_dot_row_electrocution
-local show_dot_row_warpfire
-local show_dot_row_toxin
-local show_dot_row_holy
-local show_dot_row_dot_consolidate_disabled
 --[[
 local categorizable_damage_types = { 
 	--melee = mod:get("categorize_total_melee"), 
@@ -81,10 +65,9 @@ mod.ammunition_pickup_modifier = 1
 mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/scoreboard_rows")
 mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/data_tables")
 
-
 -- local mod_forge_material = mod.forge_material
 local mod_ammunition = mod.ammunition
-local mod_ammunition_percentage = mod.ammunition_percentage
+-- local mod_ammunition_percentage = mod.ammunition_percentage
 local mod_expeditions_currency = mod.expeditions_currency
 local mod_expeditions_loot = mod.expeditions_loot
 
@@ -99,8 +82,6 @@ local tracked_current_ammo_for_players = {}
 -- Helper Functions
 -- ########################
 local echo_or_info_message_based_on_debug = mod.echo_or_info_message_based_on_debug
-
-
 
 -- ############
 -- Manage Blank Rows
@@ -186,30 +167,16 @@ function mod.update(main_dt)
 end
 
 local function set_locals_for_settings()
-	debug_messages_enabled = mod:get("enable_debug_messages")
-	explosions_affect_ranged_hitrate = mod:get("explosions_affect_ranged_hitrate")
-	explosions_affect_melee_hitrate = mod:get("explosions_affect_melee_hitrate")
-	track_blitz_damage = mod:get("track_blitz_damage")
-	track_blitz_wr = mod:get("track_blitz_wr")
-	track_blitz_cr = mod:get("track_blitz_cr")
 	mod.separate_companion_damage.base = mod:get("separate_companion_damage")
 	mod.separate_companion_damage.kills = "total_"..mod.separate_companion_damage.base.."_kills"
 	mod.separate_companion_damage.damage = "total_"..mod.separate_companion_damage.base.."_damage"
 	grenade_messages = mod:get("grenade_messages")
 	ammo_messages = mod:get("ammo_messages")
 
-	mod.show_dot_row_bleeding = mod:get("show_dot_row_bleeding")
-	mod.show_dot_row_burning = mod:get("show_dot_row_burning")
-	mod.show_dot_row_electrocution = mod:get("show_dot_row_electrocution")
-	mod.show_dot_row_warpfire = mod:get("show_dot_row_warpfire")
-	mod.show_dot_row_toxin = mod:get("show_dot_row_toxin")
-	mod.show_dot_row_holy = mod:get("show_dot_row_holy")
-	mod.show_dot_row_dot_consolidate_disabled = mod:get("show_dot_row_dot_consolidate_disabled")
-
 	-- Error check for companion damage row
 	if mod:get("enable_companion_blitz_warning")
 	and (mod.separate_companion_damage.base == "blitz")
-	and not track_blitz_damage
+	and not mod:get("track_blitz_damage")
 	then
 		mod:warning(mod:localize("warning_companion_blitz"))
 	end

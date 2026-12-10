@@ -366,12 +366,12 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                     --self._bleeding_rate[account_id].cr = self._bleeding_rate[account_id].crits / self._bleeding_rate[account_id].hits * 100
                     --mod:replace_key_to_edit("bleeding_cr", account_id, self._bleeding_rate[account_id].cr)
 
-                    if mod.show_dot_row_bleeding then
+                    if mod:get("show_dot_row_bleeding") then
                         scoreboard:update_stat("total_bleeding_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_bleeding_kills", account_id, 1)
                         end
-                    elseif mod.show_dot_row_dot_consolidate_disabled then
+                    elseif mod:get("show_dot_row_dot_consolidate_disabled") then
                         scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
@@ -394,12 +394,12 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                     
                     --mod:replace_key_to_edit("burning_cr", account_id, self._burning_rate[account_id].cr)
                     
-                    if mod.show_dot_row_burning then
+                    if mod:get("show_dot_row_burning") then
                         scoreboard:update_stat("total_burning_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_burning_kills", account_id, 1)
                         end
-                    elseif mod.show_dot_row_dot_consolidate_disabled then
+                    elseif mod:get("show_dot_row_dot_consolidate_disabled") then
                         scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
@@ -422,12 +422,12 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                     
                     --mod:replace_key_to_edit("electrocution_cr", account_id, self._electrocution_rate[account_id].cr)
 
-                    if mod.show_dot_row_electrocution then
+                    if mod:get("show_dot_row_electrocution") then
                         scoreboard:update_stat("total_electrocution_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_electrocution_kills", account_id, 1)
                         end
-                    elseif mod.show_dot_row_dot_consolidate_disabled then
+                    elseif mod:get("show_dot_row_dot_consolidate_disabled") then
                         scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
@@ -450,12 +450,12 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                     
                     --mod:replace_key_to_edit("warpfire_cr", account_id, self._warpfire_rate[account_id].cr)
                     
-                    if mod.show_dot_row_warpfire then
+                    if mod:get("show_dot_row_warpfire") then
                         scoreboard:update_stat("total_warpfire_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_warpfire_kills", account_id, 1)
                         end
-                    elseif mod.show_dot_row_dot_consolidate_disabled then
+                    elseif mod:get("show_dot_row_dot_consolidate_disabled") then
                         scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
@@ -479,12 +479,12 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                     
                     --mod:replace_key_to_edit("toxin_cr", account_id, self._toxin_rate[account_id].cr)
                     
-                    if mod.show_dot_row_toxin then
+                    if mod:get("show_dot_row_toxin") then
                         scoreboard:update_stat("total_toxin_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_toxin_kills", account_id, 1)
                         end
-                    elseif mod.show_dot_row_dot_consolidate_disabled then
+                    elseif mod:get("show_dot_row_dot_consolidate_disabled") then
                         scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
@@ -508,12 +508,12 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                     
                     --mod:replace_key_to_edit("holy_cr", account_id, self._holy_rate[account_id].cr)
                     
-                    if mod.show_dot_row_holy then
+                    if mod:get("show_dot_row_holy") then
                         scoreboard:update_stat("total_holy_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_holy_kills", account_id, 1)
                         end
-                    elseif mod.show_dot_row_dot_consolidate_disabled then
+                    elseif mod:get("show_dot_row_dot_consolidate_disabled") then
                         scoreboard:update_stat("total_dot_consolidated_disabled_damage", account_id, actual_damage)
                         if attack_result == "died" then
                             scoreboard:update_stat("total_dot_consolidated_disabled_kills", account_id, 1)
