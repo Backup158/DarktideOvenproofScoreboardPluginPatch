@@ -70,7 +70,7 @@ mod.bosses = {
 mod.skip = {
     ["chaos_mutator_ritualist"] = true,
     ["cultist_ritualist"] = true,
-    -- what the fuck is "nurgle_flies" (@Backup158: It's an expeditions thing)
+    -- what the fuck is "nurgle_flies" (@Backup158: It was an expeditions thing at first)
 }
 -- ==============================================================
 -- Damage Types
