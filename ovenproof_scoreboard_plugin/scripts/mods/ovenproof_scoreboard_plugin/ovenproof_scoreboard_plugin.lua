@@ -12,7 +12,7 @@ local TextUtilities = mod:original_require("scripts/utilities/ui/text")
 --local LargeClipPickup = require("scripts/settings/pickup/pickups/consumable/large_clip_pickup")
 
 -- Module to change visibilities of rows in scoreboard
-mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/update_scoreboard_row_visibilities")
+mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/helper_functions/update_scoreboard_row_visibilities")
 
 -- #######
 -- Optimizations for globals
@@ -125,17 +125,7 @@ local tracked_disabled_players_for_players = {}
 -- ########################
 -- Helper Functions
 -- ########################
--- ############
--- Echo or Info Message Based on Debug
--- if debug mode is active, display on screen so user can easily report
--- ############
-local function echo_or_info_message_based_on_debug(message)
-	if debug_messages_enabled then
-		mod:echo(message.."\n"..mod:localize("warning_chat_debug_messages"))
-	else
-		mod:info(message)
-	end
-end
+local echo_or_info_message_based_on_debug = mod.echo_or_info_message_based_on_debug
 
 -- ############
 -- Player from Unit
@@ -200,96 +190,7 @@ mod.set_blank_rows = function (self, account_id)
 	mod:replace_key_to_edit("damage_done_taken_ratio", account_id, "\u{200A}0\u{200A}")
 end
 
--- ############
--- Replace entire value in scoreboard, but not text
--- ############
-mod.replace_key_to_edit = function(self, row_name, account_id, value)
-	local row = scoreboard:get_scoreboard_row(row_name)
-	-- mod:info("Replace key to edit: "..row_name)
-	if row then
-		-- local validation = row.validation
-		if tonumber(value) then
-			-- mod:info(">> Value is number: "..value)
-			local value = value and math_max(0, value) or 0
-			-- mod:info(">> Updated value: "..tostring(value))
-			row.data = row.data or {}
-			row.data[account_id] = row.data[account_id] or {}			
-			row.data[account_id].value = value
-			row.data[account_id].score = value
-			row.data[account_id].text = nil
-		else
-			-- mod:info(">> Value is not number: "..tostring(value))
-			row.data = row.data or {}
-			row.data[account_id] = row.data[account_id] or {}
-			row.data[account_id].text = value
-			row.data[account_id].value = 0
-			row.data[account_id].score = 0
-		end
-	end
-end
-
--- ############
--- Replace entire value and text in scoreboard
--- ############
-mod.replace_row_text_and_value = function(self, row_name, account_id, value)
-	local row = scoreboard:get_scoreboard_row(row_name)
-	if row then
-		-- local validation = row.validation
-		local value_as_number = tonumber(value)
-		if value_as_number then
-			local value = value and math_max(0, value) or 0
-			row.data = row.data or {}
-			row.data[account_id] = row.data[account_id] or {}			
-			row.data[account_id].value = value_as_number
-			row.data[account_id].score = value_as_number
-			row.data[account_id].text = value
-		else
-			row.data = row.data or {}
-			row.data[account_id] = row.data[account_id] or {}
-			row.data[account_id].text = value
-			row.data[account_id].value = 0
-			row.data[account_id].score = 0
-		end
-	end
-end
-
--- ############
--- Force replacement of text value in scoreboard
--- ############
-mod.replace_row_text = function(self, row_name, account_id, value)
-	local row = scoreboard:get_scoreboard_row(row_name)
-	if row then
-		row.data = row.data or {}
-		row.data[account_id] = row.data[account_id] or {}
-		row.data[account_id].text = value
-		--row.data[account_id].value = value
-		--row.data[account_id].score = value
-	end
-end
-
--- ############
--- Get a row value from scoreboard
--- ############
-mod.get_key_to_edit = function(self, row_name, account_id)
-	local row = scoreboard:get_scoreboard_row(row_name)
-	return row.data[account_id] and row.data[account_id].score or 0
-end
-
--- ############
--- Check Setting and If It's Only for Havoc
---	The idea is I have a setting to toggle x, with a suboptions to only check x if playing Havoc
---	This chain of checks will tell if that condition is met
---	Do not track this: return False at check 1
---	Track this
---		and don't care if havoc: return True at check 2.2
---		and cares if havoc
---			not currently playing havoc: return False at check 2.2.2
---			is playing havoc: return True at check 2.2.2
--- ############
-local function setting_is_enabled_and_check_if_havoc_only(main_setting, is_playing_havoc)
-	local only_in_havoc = mod:get(main_setting.."_only_in_havoc")
-	return mod:get(main_setting) and ((not only_in_havoc) or (only_in_havoc and is_playing_havoc))
-end
+local setting_is_enabled_and_check_if_havoc_only = mod.setting_is_enabled_and_check_if_havoc_only
 
 -- ############
 -- Calculate Damage Done/Taken Ratio
@@ -610,7 +511,7 @@ function mod.on_all_mods_loaded()
 				end
 			end
 		end
-		func(self, result, ...)
+		return func(self, result, ...)
 	end)
 
 	-- ############
@@ -675,7 +576,7 @@ function mod.on_all_mods_loaded()
 				end
 			end
 		end
-		func(self, unit, dt, t, ...)
+		return func(self, unit, dt, t, ...)
 	end)
 
 	mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/hooks/defense")

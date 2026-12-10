@@ -14,6 +14,81 @@ local table_array_contains = table.array_contains
 -- HELPER FUNCTIONS
 -- ########################
 -- ############
+-- Replace entire value in scoreboard, but not text
+-- ############
+mod.replace_key_to_edit = function(self, row_name, account_id, value)
+	local row = scoreboard:get_scoreboard_row(row_name)
+	-- mod:info("Replace key to edit: "..row_name)
+	if row then
+		-- local validation = row.validation
+		if tonumber(value) then
+			-- mod:info(">> Value is number: "..value)
+			local value = value and math_max(0, value) or 0
+			-- mod:info(">> Updated value: "..tostring(value))
+			row.data = row.data or {}
+			row.data[account_id] = row.data[account_id] or {}			
+			row.data[account_id].value = value
+			row.data[account_id].score = value
+			row.data[account_id].text = nil
+		else
+			-- mod:info(">> Value is not number: "..tostring(value))
+			row.data = row.data or {}
+			row.data[account_id] = row.data[account_id] or {}
+			row.data[account_id].text = value
+			row.data[account_id].value = 0
+			row.data[account_id].score = 0
+		end
+	end
+end
+
+-- ############
+-- Replace entire value and text in scoreboard
+-- ############
+mod.replace_row_text_and_value = function(self, row_name, account_id, value)
+	local row = scoreboard:get_scoreboard_row(row_name)
+	if row then
+		-- local validation = row.validation
+		local value_as_number = tonumber(value)
+		if value_as_number then
+			local value = value and math_max(0, value) or 0
+			row.data = row.data or {}
+			row.data[account_id] = row.data[account_id] or {}			
+			row.data[account_id].value = value_as_number
+			row.data[account_id].score = value_as_number
+			row.data[account_id].text = value
+		else
+			row.data = row.data or {}
+			row.data[account_id] = row.data[account_id] or {}
+			row.data[account_id].text = value
+			row.data[account_id].value = 0
+			row.data[account_id].score = 0
+		end
+	end
+end
+
+-- ############
+-- Force replacement of text value in scoreboard
+-- ############
+mod.replace_row_text = function(self, row_name, account_id, value)
+	local row = scoreboard:get_scoreboard_row(row_name)
+	if row then
+		row.data = row.data or {}
+		row.data[account_id] = row.data[account_id] or {}
+		row.data[account_id].text = value
+		--row.data[account_id].value = value
+		--row.data[account_id].score = value
+	end
+end
+
+-- ############
+-- Get a row value from scoreboard
+-- ############
+mod.get_key_to_edit = function(self, row_name, account_id)
+	local row = scoreboard:get_scoreboard_row(row_name)
+	return row.data[account_id] and row.data[account_id].score or 0
+end
+
+-- ############
 -- Updating values in the Scoreboard Rows
 -- DESCRIPTION: Goes through rows registered by the scoreboard mod, then modifies a certain value
 -- ############
