@@ -87,7 +87,7 @@ local localization = {
     mod_title = {
         en = "OvenProof's Scoreboard",
         ru = "Таблица результатов - плагин OvenProof'а",
-        ["zh-cn"] = "记分板额外插件",
+        ["zh-cn"] = "{#color(0,159,189)}\xEE\x81\x89 记分板额外插件 \xEE\x81\x89{#reset()}（查成分）",
         ["zh-tw"] = "OvenProof 的記分板",
         ["pt-br"] = "scoreboard do OvenProof",
     },
@@ -152,7 +152,7 @@ local localization = {
         en = "To disable this message, go to Mod Options --> OvenProof's Scoreboard --> Disable \"Enable error messages\"",
         ["zh-tw"] = "要停用此訊息，請前往 Mod 選項 --> OvenProof 記分板插件 --> 停用「啟用錯誤訊息」",
         -- ru = "",
-		-- ["zh-cn"] = "",
+		["zh-cn"] = "如需关闭该提示，请前往模组设置 --> OvenProof Scoreboard Plugin --> 关闭「启用错误提示」",
         -- ["pt-br"] = "",
     },
     -- --------
@@ -175,7 +175,7 @@ local localization = {
     custom_row_categorization = {
         en = "Select Row Categorization",
 		--ru = "",
-		--["zh-cn"] = "",
+		["zh-cn"] = "选择行分类",
         ["zh-tw"] = "選擇列分類",
         --["pt-br"] = "",
     },
@@ -218,14 +218,14 @@ local localization = {
     modular_dot_rows = {
         en = "Damage Over Time Row Selection",
         -- ru = "",
-		-- ["zh-cn"] = "",
+		["zh-cn"] = "持续伤害分项选择",
         -- ["zh-tw"] = "",
         -- ["pt-br"] = "",
     },
     modular_dot_rows_description = {
         en = "Choose if this row should be shown separately in the Offense (Tier 1) breakdown. If a not, it will be counted as DOT (Other), if DOT (Other) is enabled.\nIn any case, the damage will have been included in the total damage calculation in Offense (Tier 0). This setting only affects the specific subcategorizations in Offense (Tier 1).",
         -- ru = "",
-		-- ["zh-cn"] = "",
+		["zh-cn"] = "选择该项是否在输出（一级）明细中单独显示。若不单独显示，且开启了其他持续伤害汇总，则会归入其他持续伤害。无论如何，该伤害都会计入输出（零级）总伤害统计。此设置仅影响输出（一级）的细分展示。",
         -- ["zh-tw"] = "",
         -- ["pt-br"] = "",
     },
@@ -274,7 +274,7 @@ local localization = {
     show_dot_row_dot_consolidate_disabled = {
         en = "DOT (Other)",
         -- ru = "",
-		-- ["zh-cn"] = "",
+		["zh-cn"] = "其他持续伤害",
         -- ["zh-tw"] = "",
         -- ["pt-br"] = "",
     },
