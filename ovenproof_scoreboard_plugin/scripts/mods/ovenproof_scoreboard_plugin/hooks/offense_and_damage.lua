@@ -236,7 +236,7 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                     self._melee_rate[account_id].hits = self._melee_rate[account_id].hits +1
                     -- Reverting the hit added if it's an explosion and we set that to not happen
                     --	I'm pretty sure explosions don't crit so this should be fine
-                    if need_to_revert_explosion_hitrate(explosions_affect_melee_hitrate, damage_profile.name) then
+                    if need_to_revert_explosion_hitrate(mod:get("explosions_affect_melee_hitrate"), damage_profile.name) then
                         self._melee_rate[account_id].hits = self._melee_rate[account_id].hits - 1
                     end
                     self._melee_rate[account_id].weakspots = self._melee_rate[account_id].weakspots or 0
@@ -263,7 +263,7 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                 -- 	Blitzes overlap with ranged damage, so this check must be done first
                 --  Tracks Crit and Weakspot because of Assail and such
                 -- ------------
-                elseif track_blitz_damage 
+                elseif mod:get("track_blitz_damage") 
                 and (mod_blitz_attack_types[attack_type] 
                     or mod_blitz_damage_profiles[damage_profile.name]
                     ) 
@@ -278,7 +278,7 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                         scoreboard:update_stat("total_blitz_kills", account_id, 1)
                     end
 
-                    if track_blitz_wr then
+                    if mod:get("track_blitz_wr") then
                         self._blitz_rate[account_id].weakspots = self._blitz_rate[account_id].weakspots or 0
                         if hit_weakspot then
                             self._blitz_rate[account_id].weakspots = self._blitz_rate[account_id].weakspots + 1
@@ -287,7 +287,7 @@ mod:hook(CLASS.AttackReportManager, "add_attack_result", function(func, self, da
                         mod:replace_key_to_edit("blitz_wr", account_id, self._blitz_rate[account_id].wr)
                     end
                     
-                    if track_blitz_cr then
+                    if mod:get("track_blitz_cr") then
                         self._blitz_rate[account_id].crits = self._blitz_rate[account_id].crits or 0
                         if is_critical_strike then
                             self._blitz_rate[account_id].crits = self._blitz_rate[account_id].crits + 1
