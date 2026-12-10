@@ -9,8 +9,6 @@ local TextUtilities = mod:original_require("scripts/utilities/ui/text")
 --local SmallClipPickup = require("scripts/settings/pickup/pickups/consumable/small_clip_pickup")
 --local LargeClipPickup = require("scripts/settings/pickup/pickups/consumable/large_clip_pickup")
 
--- Module to change visibilities of rows in scoreboard
-mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/helper_functions/update_scoreboard_row_visibilities")
 mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/helper_functions/helpers")
 
 -- #######
@@ -208,6 +206,9 @@ function mod.on_all_mods_loaded()
 	end
 
 	set_locals_for_settings()
+	
+	-- Module to change visibilities of rows in scoreboard
+	mod:io_dofile("ovenproof_scoreboard_plugin/scripts/mods/ovenproof_scoreboard_plugin/helper_functions/update_scoreboard_row_visibilities")
 
 	-- ################################################
 	-- HOOKS
