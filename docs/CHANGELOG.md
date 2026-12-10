@@ -1,3 +1,5 @@
+# 1.15.0 - 2026-12-09
+
 # 1.14.4 - 2026-12-08
 ## Fixed
 - Vestigial debug message hiding the Combat Feed and toughness broken

@@ -96,9 +96,10 @@ local mod_companion_attack_types = mod.companion_attack_types
 local mod_companion_damage_profiles = mod.companion_damage_profiles
 local mod_bleeding_damage_profiles = mod.bleeding_damage_profiles
 local mod_burning_damage_profiles = mod.burning_damage_profiles
-local mod_warpfire_damage_profiles = mod.warpfire_damage_profiles
 local mod_electrocution_damage_profiles = mod.electrocution_damage_profiles
+local mod_warpfire_damage_profiles = mod.warpfire_damage_profiles
 local mod_toxin_damage_profiles = mod.toxin_damage_profiles
+local mod_holy_damage_profiles = mod.holy_damage_profiles
 local mod_environmental_damage_profiles = mod.environmental_damage_profiles
 
 local mod_states_disabled = mod.states_disabled
@@ -1364,8 +1365,11 @@ function mod.on_all_mods_loaded()
 						mod:replace_key_to_edit("ranged_cr", account_id, self._ranged_rate[account_id].cr)
 						mod:replace_key_to_edit("ranged_wr", account_id, self._ranged_rate[account_id].wr)
 					-- ------------
-					--	Bleed
+					-- Damage Over Time
 					-- ------------
+					-- ------
+					--	Bleed
+					-- ------
 					elseif mod_bleeding_damage_profiles[damage_profile.name] then
 						self._bleeding_rate = self._bleeding_rate or {}
 						self._bleeding_rate[account_id] = self._bleeding_rate[account_id] or {}
@@ -1384,9 +1388,9 @@ function mod.on_all_mods_loaded()
 						--self._bleeding_rate[account_id].cr = self._bleeding_rate[account_id].crits / self._bleeding_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("bleeding_cr", account_id, self._bleeding_rate[account_id].cr)
-					-- ------------
+					-- ------
 					--	Burning
-					-- ------------
+					-- ------
 					elseif mod_burning_damage_profiles[damage_profile.name] then
 						self._burning_rate = (self._burning_rate or {})
 						self._burning_rate[account_id] = (self._burning_rate[account_id] or {})
@@ -1404,9 +1408,29 @@ function mod.on_all_mods_loaded()
 						--self._burning_rate[account_id].cr = self._burning_rate[account_id].crits / self._burning_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("burning_cr", account_id, self._burning_rate[account_id].cr)
-					-- ------------
+					-- ------
+					--	Electrocution
+					-- ------
+					elseif mod_electrocution_damage_profiles[damage_profile.name] then
+						self._electrocution_rate = (self._electrocution_rate or {})
+						self._electrocution_rate[account_id] = (self._electrocution_rate[account_id] or {})
+						self._electrocution_rate[account_id].hits = (self._electrocution_rate[account_id].hits or 0) + 1
+						self._electrocution_rate[account_id].crits = (self._electrocution_rate[account_id].crits or 0)
+						
+						scoreboard:update_stat("total_electrocution_damage", account_id, actual_damage)
+						--if is_critical_strike then
+						--	self._electrocution_rate[account_id].crits = self._electrocution_rate[account_id].crits + 1
+						--end
+						if attack_result == "died" then
+							scoreboard:update_stat("total_electrocution_kills", account_id, 1)
+						end
+						
+						--self._electrocution_rate[account_id].cr = self._electrocution_rate[account_id].crits / self._electrocution_rate[account_id].hits * 100
+						
+						--mod:replace_key_to_edit("electrocution_cr", account_id, self._electrocution_rate[account_id].cr)
+					-- ------
 					--	Warp
-					-- ------------
+					-- ------
 					elseif mod_warpfire_damage_profiles[damage_profile.name] then
 						self._warpfire_rate = (self._warpfire_rate or {})
 						self._warpfire_rate[account_id] = (self._warpfire_rate[account_id] or {})
@@ -1424,9 +1448,9 @@ function mod.on_all_mods_loaded()
 						--self._warpfire_rate[account_id].cr = self._warpfire_rate[account_id].crits / self._warpfire_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("warpfire_cr", account_id, self._warpfire_rate[account_id].cr)
-					-- ------------
+					-- ------
 					--	Toxin
-					-- ------------
+					-- ------
 					elseif mod_toxin_damage_profiles[damage_profile.name] then
 						self._toxin_rate = self._toxin_rate or {}
 						self._toxin_rate[account_id] = self._toxin_rate[account_id] or {}
@@ -1445,6 +1469,27 @@ function mod.on_all_mods_loaded()
 						--self._toxin_rate[account_id].cr = self._toxin_rate[account_id].crits / self._toxin_rate[account_id].hits * 100
 						
 						--mod:replace_key_to_edit("toxin_cr", account_id, self._toxin_rate[account_id].cr)
+					-- ------
+					--	Holy/Sanctification
+					-- ------
+					elseif mod_holy_damage_profiles[damage_profile.name] then
+						self._holy_rate = self._holy_rate or {}
+						self._holy_rate[account_id] = self._holy_rate[account_id] or {}
+						self._holy_rate[account_id].hits = self._holy_rate[account_id].hits or 0
+						self._holy_rate[account_id].hits = self._holy_rate[account_id].hits + 1
+						self._holy_rate[account_id].crits = self._holy_rate[account_id].crits or 0
+						
+						scoreboard:update_stat("total_holy_damage", account_id, actual_damage)
+						--if is_critical_strike then
+						--	self._holy_rate[account_id].crits = self._holy_rate[account_id].crits + 1
+						--end
+						if attack_result == "died" then
+							scoreboard:update_stat("total_holy_kills", account_id, 1)
+						end
+						
+						--self._holy_rate[account_id].cr = self._holy_rate[account_id].crits / self._holy_rate[account_id].hits * 100
+						
+						--mod:replace_key_to_edit("holy_cr", account_id, self._holy_rate[account_id].cr)
 					-- ------------
 					-- 	Environmental
 					-- ------------

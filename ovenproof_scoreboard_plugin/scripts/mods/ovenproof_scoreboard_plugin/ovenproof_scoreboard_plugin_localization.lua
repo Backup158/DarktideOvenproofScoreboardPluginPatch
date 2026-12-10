@@ -1160,6 +1160,18 @@ local localization = {
         ["zh-tw"] = { left = "總燃燒", right = right_hand_localizations.kill_damage["zh-tw"],},
         ["pt-br"] = {left = "Total Queima", right = right_hand_localizations.kill_damage["pt-br"]},
     },
+    -- @Backup158: I got these from dictionaries. These translations seem very literal lol
+    --  Please verify: pt-br
+    --  Please verify: ru
+    --  Please verify: zh-cn
+    --  Please verify: zh-tw
+    row_total_electrocution = {
+        en = {left = "Total Electrocution", right = right_hand_localizations.kill_damage["en"],},
+        ru = {left = "Всего от смерть от электротока", right = right_hand_localizations.kill_damage["ru"],},
+        ["zh-tw"] = { left = "總電刑", right = right_hand_localizations.kill_damage["zh-tw"],},
+        ["zh-cn"] = {left = "总电刑", right = right_hand_localizations.kill_damage["zh-cn"],},
+        ["pt-br"] = {left = "Total Eletrocussão", right = right_hand_localizations.kill_damage["pt-br"]},
+    },
     row_total_warpfire = {
         en = {left = "Total Warpfire", right = right_hand_localizations.kill_damage["en"],},
         ru = {left = "Всего от Варпогня", right = right_hand_localizations.kill_damage["ru"],},
@@ -1168,12 +1180,30 @@ local localization = {
         ["pt-br"] = {left = "Total Warpfire", right = right_hand_localizations.kill_damage["pt-br"]},
     },
     -- @backup158: localizers, please verify these. i copied them from dictionary translations lol
+    --  Please verify: pt-br
+    --  Please verify: ru
+    --  Please verify: zh-cn
+    --  Please verify: zh-tw
     row_total_toxin = {
         en = {left = "Total Toxin", right = right_hand_localizations.kill_damage["en"],},
         ru = {left = "Всего от Токсин", right = right_hand_localizations.kill_damage["ru"],},
         ["zh-tw"] = { left = "總毒素", right = right_hand_localizations.kill_damage["zh-tw"],},
         ["zh-cn"] = {left = "总化学毒素", right = right_hand_localizations.kill_damage["zh-cn"],},
         ["pt-br"] = {left = "Total Toxina", right = right_hand_localizations.kill_damage["pt-br"]},
+    },
+    row_total_holy = {
+        en = {left = "Total "..Localize("loc_term_glossary_dauntless_holy_debuff"), right = right_hand_localizations.kill_damage["en"],},
+        --ru = {left = "Всего от Токсин", right = right_hand_localizations.kill_damage["ru"],},
+        --["zh-tw"] = { left = "總毒素", right = right_hand_localizations.kill_damage["zh-tw"],},
+        --["zh-cn"] = {left = "总化学毒素", right = right_hand_localizations.kill_damage["zh-cn"],},
+        --["pt-br"] = {left = "Total Toxina", right = right_hand_localizations.kill_damage["pt-br"]},
+    },
+    row_total_dot_consolidated_disabled = {
+        en = {left = "Total DOT (Other)", right = right_hand_localizations.kill_damage["en"],},
+        --ru = {left = "Всего от Токсин", right = right_hand_localizations.kill_damage["ru"],},
+        --["zh-tw"] = { left = "總毒素", right = right_hand_localizations.kill_damage["zh-tw"],},
+        --["zh-cn"] = {left = "总化学毒素", right = right_hand_localizations.kill_damage["zh-cn"],},
+        --["pt-br"] = {left = "Total Toxina", right = right_hand_localizations.kill_damage["pt-br"]},
     },
     row_total_environmental = {
         en = {left = "Total Environmental", right = right_hand_localizations.kill_damage["en"],},
