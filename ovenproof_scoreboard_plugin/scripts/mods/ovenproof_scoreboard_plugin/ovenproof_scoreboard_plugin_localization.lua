@@ -158,8 +158,6 @@ local localization = {
     -- --------
     -- Categorizing Rows
     -- --------
-    -- Section is not used
-    --[[
     -- @backup158: Machine translation used. Verification required:
     --  Please verify: ru
     row_categories_group = {
@@ -169,6 +167,8 @@ local localization = {
         ["zh-tw"] = "記分板行分類",
         ["pt-br"] = "Categorias de Linhas do scoreboard",
     },
+    -- Section is not used
+    --[[
     --  Missing: ru
     --  Missing: zh-cn
     --  Missing: pt-br
