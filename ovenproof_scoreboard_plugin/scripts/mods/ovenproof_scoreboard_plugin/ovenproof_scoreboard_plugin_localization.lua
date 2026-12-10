@@ -223,7 +223,7 @@ local localization = {
         -- ["pt-br"] = "",
     },
     modular_dot_rows_description = {
-        en = "Choose which DOT rows should be shown in the Offense (Tier 1) breakdown. If a row is not shown, it will be counted as DOT (Other), if DOT (Other) is enabled.\nIn any case, the damage will have been included in the total damage calculation in Offense (Tier 0). These settings only affect the specific subcategorizations in Offense (Tier 1).",
+        en = "Choose if this row should be shown separately in the Offense (Tier 1) breakdown. If a not, it will be counted as DOT (Other), if DOT (Other) is enabled.\nIn any case, the damage will have been included in the total damage calculation in Offense (Tier 0). This setting only affects the specific subcategorizations in Offense (Tier 1).",
         -- ru = "",
 		-- ["zh-cn"] = "",
         -- ["zh-tw"] = "",
