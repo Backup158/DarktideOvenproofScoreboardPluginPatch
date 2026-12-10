@@ -7,6 +7,12 @@
 - Damage Over Time Row Consolidation and Modularization
     - Due to the amount of rows, I'm adding the option to choose which rows you want displayed, rather than making you see them all
     - There's an optional new row, DOT (Other), that contains the damage from the ones you've disabled. This is hidden by default.
+    - By default, everything but Electrocution and DOT (Other) is shown. This is like I added Sanctification without changing anything else.
+## Developer
+- Refactored mod to split things among multiple files
+    - This mod got so big, it actually hit the Lua local variable limit
+    - We'd gotten away with dumping everything in the same file for long enough, and now we are being punished for our sins
+    - This *technically* comes with a performance decrease, but nothing measurable from my experience
 
 # 1.14.4 - 2026-12-08
 ## Fixed
