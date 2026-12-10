@@ -7,14 +7,14 @@ local scoreboard = get_mod("scoreboard")
 local pairs = pairs
 --local type = type
 
-local math_max, math_ceil, math_floor, math_round = math.max, math.ceil, math.floor, math.round
+local math = math
+local math_floor = math.floor
 
-local tonumber, tostring = tonumber, tostring
+local tostring = tostring
 
 local string = string
 local string_len = string.len
 local string_sub = string.sub
-local string_format = string.format
 
 -- ########################
 -- Data

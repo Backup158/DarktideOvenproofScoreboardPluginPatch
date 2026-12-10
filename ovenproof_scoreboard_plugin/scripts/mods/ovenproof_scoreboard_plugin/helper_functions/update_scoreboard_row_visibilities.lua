@@ -10,6 +10,8 @@ local scoreboard = get_mod("scoreboard")
 local table = table
 local table_array_contains = table.array_contains
 
+local math_max = math.max
+
 -- ########################
 -- HELPER FUNCTIONS
 -- ########################
